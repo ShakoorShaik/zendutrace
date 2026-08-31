@@ -43,3 +43,13 @@ demo-video/public/stock/
 .impeccable/critique/
 .impeccable/live/
 .impeccable/hook.cache.json
+
+# Internal offboarding docs — names, plans, statuses. Repo is public; keep these out unless leadership approves committing them.
+handoff/
+
+# Local working files from design sessions (screenshots, scratch context, MCP
+# config). Not part of the site.
+Screenshot*.png
+.mcp.json
+PROJECT_CONTEXT.md
+Zenduit_ZenduONE_Brand_Positioning_AI_Content_Guide.pdf

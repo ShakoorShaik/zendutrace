@@ -2,7 +2,13 @@ import { chromium } from 'playwright-core';
 
 const [, , url = 'http://localhost:5173', out = '/tmp/shot.png', w = '1440', h = '900', fullPage = 'false', waitMs = '2500'] = process.argv;
 
-const browser = await chromium.launch();
+// Playwright's downloaded browser cache is absent on this machine; fall back to installed Chrome.
+let browser;
+try {
+  browser = await chromium.launch({ channel: 'chrome' });
+} catch {
+  browser = await chromium.launch();
+}
 const page = await browser.newPage({ viewport: { width: Number(w), height: Number(h) } });
 const errors = [];
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
